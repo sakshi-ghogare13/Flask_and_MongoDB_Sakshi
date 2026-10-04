@@ -1,0 +1,14 @@
+[
+    {
+        "name": "Sakshi",
+        "course": "Python"
+    },
+    {
+        "name": "Rahul",
+        "course": "Flask"
+    },
+    {
+        "name": "Priya",
+        "course": "MongoDB"
+    }
+]

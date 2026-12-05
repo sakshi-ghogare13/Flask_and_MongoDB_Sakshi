@@ -61,5 +61,31 @@ def submit():
             error=str(error)
         )
 
+
+@app.route("/submittodoitem", methods=["POST"])
+def submit_todo_item():
+    try:
+        item_name = request.form.get("itemName")
+        item_description = request.form.get("itemDescription")
+
+        todo_data = {
+            "itemName": item_name,
+            "itemDescription": item_description
+        }
+
+        todo_collection = database["todo_items"]
+        todo_collection.insert_one(todo_data)
+
+        return jsonify({
+            "message": "To-Do item submitted successfully!"
+        }), 201
+
+    except Exception as error:
+        traceback.print_exc()
+        return jsonify({
+            "error": str(error)
+        }), 500
+
+
 if __name__ == "__main__":
     app.run(debug=True)
